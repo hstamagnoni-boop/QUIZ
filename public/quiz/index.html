@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Quiz · Pilates em Casa</title>
+<meta name="description" content="Descubra seu primeiro passo no Pilates em casa.">
+<link rel="stylesheet" href="../site/estilo.css">
+<script src="../site/perfis.js"></script>
+<style>
+:root{--bg:#f7f3e9;--card:#fffdf7;--txt:#203d32;--sub:#4f6257;--line:#d7dacf;--acc:#244e3e;--acc-txt:#fff;--ok:#244e3e}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);font:17px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:620px;margin:0 auto;padding:20px 16px 48px}
+.bar{height:6px;background:var(--line);border-radius:6px;overflow:hidden;margin:6px 0 22px}.bar i{display:block;height:100%;width:0;background:var(--acc);transition:width .25s}
+.passo{font-size:14px;color:var(--sub)}
+h1{font-size:clamp(1.7rem,6vw,2.4rem);line-height:1.12;letter-spacing:-.02em;margin:8px 0 12px}
+h2{font-size:1.35rem;line-height:1.2;margin:0 0 16px}
+p{margin:0 0 14px}.sub{color:var(--sub)}
+.opcoes{display:grid;gap:10px}
+.opcoes button{display:flex;align-items:center;gap:12px;width:100%;text-align:left;font:inherit;background:var(--card);color:var(--txt);border:1.5px solid var(--line);border-radius:12px;padding:14px 16px;cursor:pointer}
+.opcoes button:hover,.opcoes button:focus-visible{border-color:var(--acc);outline:none}
+.opcoes .em{font-size:1.3rem}
+.cta{display:block;width:100%;text-align:center;font-family:inherit;font-weight:700;font-size:18px;line-height:1.2;background:var(--acc);color:var(--acc-txt);border:0;border-radius:12px;padding:17px 18px;text-decoration:none;cursor:pointer;margin-top:8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin:16px 0}
+.selo{display:inline-block;font-size:13px;font-weight:700;color:var(--acc);border:1.5px solid var(--acc);border-radius:99px;padding:3px 10px;margin-bottom:10px}
+ul.lista{padding-left:20px;margin:0 0 6px}ul.lista li{margin:6px 0}
+.conta{font-weight:700;background:#fff1e8;border-radius:10px;padding:10px 12px}
+label{display:block;font-size:14px;color:var(--sub);margin:10px 0 4px}
+input{width:100%;font:inherit;padding:13px 14px;border:1.5px solid var(--line);border-radius:10px;background:#fff}
+.mini{font-size:13px;color:var(--sub);margin-top:10px}
+.voltar{background:none;border:0;color:var(--sub);font:inherit;font-size:14px;cursor:pointer;padding:6px 0;margin-top:14px}
+.carregando{text-align:center;padding:40px 0}.carregando b{display:block;font-size:1.2rem;margin-bottom:8px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+body{background:var(--bg);color:var(--txt)}
+.wrap{max-width:640px;background:var(--white);border:1px solid var(--line);border-radius:20px;padding:clamp(17px,5vw,36px);margin:18px auto 24px;width:calc(100% - 32px)}
+.wrap h1,.wrap h2{font-family:Georgia,serif;font-weight:500;letter-spacing:-.03em}
+.wrap h1{font-size:clamp(1.9rem,5vw,2.65rem)}.wrap h2{font-size:clamp(1.6rem,4vw,2rem)}
+.conta{background:var(--sage)}.wrap .cta{display:flex}.wrap .cta[hidden]{display:none}.opcoes .em:empty{display:none}
+.opcoes button:focus-visible,.wrap h2:focus-visible,.wrap h1:focus-visible{outline:3px solid #a25032;outline-offset:3px}
+.quiz-photo{width:100%;height:clamp(105px,25vw,185px);object-fit:cover;object-position:center 28%;border-radius:12px}
+.quiz-proof{display:grid;grid-template-columns:1fr minmax(100px,145px);gap:14px;align-items:center;margin:12px 0}.quiz-proof img{width:100%;height:auto;border:1px solid var(--line);border-radius:10px}.quiz-proof ul{margin:0;padding-left:19px}.quiz-proof li{margin:6px 0}
+.report-progress{display:block;width:100%;height:12px;margin:14px 0;accent-color:var(--acc)}
+.report-status{min-height:3.2em;color:var(--sub)}
+</style>
+</head>
+<body>
+<header class="shell top"><a class="brand" href="../site/index.html"><span aria-hidden="true">✳</span> Pilates em Casa</a><a class="nav" href="../site/index.html">Ver programa ↗</a></header>
+<main class="wrap" id="app"></main>
+<footer class="shell footer"><p id="privacidade"></p></footer>
+
+<!-- O AGENTE EDITA SÓ ESTE BLOCO. Sem chave, sem e-mail de cliente, sem conteúdo pago aqui. -->
+<script id="quiz" type="application/json">
+{
+  "intro": {
+    "titulo": "O que você quer trabalhar em 21 dias de Pilates em casa?",
+    "sub": "Responda 8 perguntas sobre o que incomoda você, o que deseja praticar e o que cabe na sua rotina. Veja por onde começar na trilha.",
+    "cta": "Quero descobrir meu primeiro passo"
+  },
+  "perguntas": [
+    {
+      "id": "motivacao",
+      "texto": "O que mais fez você querer experimentar Pilates em casa?",
+      "opcoes": [
+        {
+          "t": "Quero me movimentar mais depois de passar horas na mesma posição.",
+          "pontos": {
+            "inicio": 3
+          },
+          "tema": "mobilidade"
+        },
+        {
+          "t": "Quero um momento para respirar e me mover num dia corrido.",
+          "pontos": {
+            "rotina": 3
+          },
+          "tema": "pausa"
+        },
+        {
+          "t": "Quero praticar força, equilíbrio e controle dos movimentos.",
+          "pontos": {
+            "progresso": 3
+          },
+          "tema": "equilibrio"
+        },
+        {
+          "t": "Quero trabalhar abdômen e glúteos sem depender da academia.",
+          "pontos": {
+            "progresso": 3
+          },
+          "tema": "forca"
+        }
+      ]
+    },
+    {
+      "id": "situacao",
+      "texto": "Em que momento você mais sente vontade de mudar a rotina?",
+      "opcoes": [
+        {
+          "t": "Quando passo muito tempo sentada e percebo que quase não me movi.",
+          "pontos": {
+            "inicio": 2
+          }
+        },
+        {
+          "t": "Quando o dia termina e eu não separei tempo para mim.",
+          "pontos": {
+            "rotina": 2
+          }
+        },
+        {
+          "t": "Quando tento voltar a me exercitar e acabo pulando de treino em treino.",
+          "pontos": {
+            "progresso": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "barreira",
+      "texto": "O que mais tem feito você adiar o começo?",
+      "opcoes": [
+        {
+          "t": "Fico em dúvida sobre a posição e o movimento inicial.",
+          "pontos": {
+            "inicio": 2
+          }
+        },
+        {
+          "t": "Os treinos que encontro parecem longos demais para o meu dia.",
+          "pontos": {
+            "rotina": 2
+          }
+        },
+        {
+          "t": "Não sei o que praticar primeiro nem como escolher a sessão seguinte.",
+          "pontos": {
+            "progresso": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "base",
+      "texto": "Como costuma ser sua experiência quando tenta praticar em casa?",
+      "opcoes": [
+        {
+          "t": "Preciso ver a posição e o movimento antes de tentar.",
+          "pontos": {
+            "inicio": 2
+          }
+        },
+        {
+          "t": "Consigo começar, mas meu horário muda de um dia para o outro.",
+          "pontos": {
+            "rotina": 2
+          }
+        },
+        {
+          "t": "Já acompanho instruções e gostaria de seguir uma ordem para praticar.",
+          "pontos": {
+            "progresso": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "marco",
+      "texto": "O que faria você olhar para a primeira semana e pensar “eu comecei”?",
+      "opcoes": [
+        {
+          "t": "Completar uma primeira prática e saber o que fiz em cada etapa.",
+          "pontos": {
+            "inicio": 3
+          }
+        },
+        {
+          "t": "Encontrar três momentos curtos para me movimentar.",
+          "pontos": {
+            "rotina": 3
+          }
+        },
+        {
+          "t": "Concluir o primeiro bloco e registrar como foram as sessões.",
+          "pontos": {
+            "progresso": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "recurso",
+      "texto": "Qual destas formas de praticar resolve melhor o que trava você?",
+      "apoio": "O app tem fichas ilustradas, cronômetro com pausa e diário de prática.",
+      "opcoes": [
+        {
+          "t": "Ver o movimento na ficha antes de fazer.",
+          "pontos": {
+            "inicio": 1
+          }
+        },
+        {
+          "t": "Acompanhar o tempo e pausar quando eu precisar.",
+          "pontos": {
+            "rotina": 1
+          }
+        },
+        {
+          "t": "Seguir a sequência do programa e guardar minhas anotações.",
+          "pontos": {
+            "progresso": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "plano",
+      "texto": "Qual plano você consegue se imaginar seguindo?",
+      "apoio": "A trilha começa com respiração e mobilidade e avança para exercícios de quadril, tronco e equilíbrio com apoio.",
+      "opcoes": [
+        {
+          "t": "Começar com 10 minutos e conhecer os movimentos do Dia 1.",
+          "pontos": {
+            "inicio": 1
+          }
+        },
+        {
+          "t": "Separar 32 minutos ao todo, divididos nas primeiras três sessões.",
+          "pontos": {
+            "rotina": 1
+          }
+        },
+        {
+          "t": "Acompanhar o primeiro bloco: sete sessões que somam 76 minutos.",
+          "pontos": {
+            "progresso": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "relatorio",
+      "texto": "Quer gerar seu relatório com este plano?",
+      "apoio": "Seu relatório vai mostrar o que fazer primeiro, quanto tempo reservar e como seguir no app.",
+      "planos": {
+        "inicio": "a primeira sessão de 10 minutos",
+        "rotina": "as três primeiras sessões, com 32 minutos no total",
+        "progresso": "o primeiro bloco de sete sessões, com 76 minutos no total"
+      }
+    }
+  ],
+  "captura": {
+    "ativa": false
+  },
+  "rodape": "As respostas ficam nesta página. Só as categorias de motivação, perfil e prioridade seguem na URL."
+}
+</script>
+<script>
+(function(){
+  "use strict";
+  var Q=JSON.parse(document.getElementById("quiz").textContent), app=document.getElementById("app");
+  Q.resultados = perfisPilates;
+  document.querySelector("#privacidade").textContent=Q.rodape;
+  var i=-1, pts={}, hist=[], viuApp=false;
+  function focusTitle(){var h=app.querySelector("h1, h2");if(h){h.tabIndex=-1;h.focus({preventScroll:true})}}
+  function el(t,a,c){var e=document.createElement(t);for(var k in a||{}){if(k==="texto")e.textContent=String(a[k]).replace(/R\$ /g,"R$\u00a0");else if(k.indexOf("on")===0)e.addEventListener(k.slice(2),a[k]);else e.setAttribute(k,a[k]);}(c||[]).forEach(function(x){if(x!=null)e.append(x)});return e}
+  function topo(){var n=Q.perguntas.length,p=Math.max(0,Math.min(i,n));var bar=el("div",{class:"bar"},[el("i")]);bar.firstChild.style.width=(100*p/n)+"%";return [el("div",{class:"passo",texto:i<n?("Pergunta "+(i+1)+" de "+n):"Resultado"}),bar]}
+  function render(){
+    app.textContent="";
+    if(i<0){app.append(el("p",{class:"eyebrow",texto:"Pilates em Casa · 21 Dias"}),el("h1",{texto:Q.intro.titulo}),el("p",{class:"sub",texto:Q.intro.sub}),el("button",{class:"cta",texto:Q.intro.cta,onclick:function(){i=0;render();focusTitle()}}),el("p",{class:"mini",texto:"Resultado na hora · sem cadastro"}),el("img",{class:"quiz-photo",src:"../site/img/pilates.webp",width:"882",height:"552",alt:"Ilustração do e-book com uma praticante sentada no tapete"}));return}
+    if(i===5&&!viuApp){
+      app.append(el("p",{class:"passo",texto:"5 de 8 perguntas respondidas"}),
+        el("h2",{texto:"Veja por dentro o app que vai guiar sua prática."}),
+        el("div",{class:"quiz-proof"},[
+          el("ul",{},[
+            el("li",{texto:"21 sessões, com indicação de qual abrir em seguida."}),
+            el("li",{texto:"12 fichas ilustradas para consultar os movimentos."}),
+            el("li",{texto:"Painel com as sessões que você já registrou."})
+          ]),
+          el("img",{src:"../site/img/app-trilha.webp",width:"430",height:"740",alt:"Captura da tela inicial do app com o Dia 1 e o painel de progresso"})
+        ]),
+        el("button",{class:"cta",type:"button",texto:"Continuar para a pergunta 6",onclick:function(){viuApp=true;render();focusTitle()}}),
+        el("button",{class:"voltar",type:"button",texto:"Voltar à pergunta 5",onclick:voltar}));
+      return;
+    }
+    if(i<Q.perguntas.length){
+      var q=Q.perguntas[i];
+      if(q.id==="relatorio"){
+        var prioridade=Object.keys(hist[hist.length-1].pontos)[0];
+        app.append.apply(app,topo());
+        app.append(el("h2",{texto:q.texto}),el("p",{class:"conta",texto:"Você escolheu "+q.planos[prioridade]+"."}),
+          el("p",{class:"sub",texto:q.apoio}),
+          el("button",{class:"cta",type:"button",texto:"Gerar meu relatório",onclick:function(){gerarRelatorio(prioridade)}}),
+          el("button",{class:"voltar",type:"button",texto:"Trocar meu plano",onclick:voltar}));
+        return;
+      }
+      app.append.apply(app,topo());
+      app.append(el("h2",{texto:q.texto}),q.apoio ? el("p",{class:"sub",texto:q.apoio}) : "",el("div",{class:"opcoes"},q.opcoes.map(function(o){
+        return el("button",{type:"button",onclick:function(){hist.push(o);for(var k in o.pontos)pts[k]=(pts[k]||0)+o.pontos[k];i++;render();focusTitle()}},[el("span",{class:"em","aria-hidden":"true",texto:o.em||""}),el("span",{texto:o.t})])})));
+      if(i>0)app.append(el("button",{class:"voltar",type:"button",texto:"Voltar",onclick:voltar}));
+      return}
+  }
+  function voltar(){
+    var u=hist.pop().pontos;
+    for(var k in u)pts[k]-=u[k];
+    i--;
+    if(i<5)viuApp=false;
+    render();
+    focusTitle();
+  }
+  function gerarRelatorio(prioridade){
+    var perfil=Object.keys(Q.resultados).reduce(function(best,key){
+      if((pts[key]||0)>(pts[best]||0))return key;
+      return (pts[key]||0)===(pts[best]||0)&&key===prioridade?key:best;
+    });
+    var destino="../site/index.html?"+new URLSearchParams({perfil:perfil,prioridade:prioridade,tema:hist[0].tema});
+    var plano=Q.perguntas[Q.perguntas.length-1].planos[prioridade];
+    var etapas=[
+      ["Organizando suas respostas…",1],
+      ["Identificando seu ponto de partida: "+Q.resultados[perfil].selo+".",2],
+      ["Montando seu roteiro para "+plano+".",3],
+      ["Seu relatório está pronto.",4]
+    ];
+    var progresso=el("progress",{class:"report-progress",max:"4",value:"1","aria-label":"Geração do relatório"});
+    var status=el("p",{class:"report-status",role:"status",texto:etapas[0][0]});
+    var acesso=el("a",{class:"cta",href:destino,texto:"Abrir meu relatório"});
+    acesso.hidden=true;
+    app.replaceChildren(el("p",{class:"eyebrow",texto:"Pilates em Casa"}),
+      el("h1",{texto:"Gerando seu relatório personalizado…"}),progresso,status,acesso);
+    focusTitle();
+    etapas.slice(1).forEach(function(etapa,index){
+      setTimeout(function(){
+        status.textContent=etapa[0];
+        progresso.value=etapa[1];
+        if(etapa[1]===etapas.length)acesso.hidden=false;
+      },650*(index+1));
+    });
+    setTimeout(function(){location.assign(destino)},2450);
+  }
+  render();
+})();
+</script>
+</body>
+</html>
