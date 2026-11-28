@@ -45,10 +45,12 @@ if (Object.hasOwn(perfisPilates, profile)) {
     const checkout = document.querySelector('#oferta .cta');
     const reportCta = document.querySelector('#plano-checkout');
     reportCta.href = checkout.getAttribute('href');
-    reportCta.textContent = 'Quero acessar o programa';
+    reportCta.textContent = 'Acessar plano';
     const preco = document.querySelector('#preco-front').cloneNode(true);
     preco.removeAttribute('id');
-    reportCta.closest('.actions').before(preco);
+    const taxa = document.querySelector('#taxa-front').cloneNode(true);
+    taxa.removeAttribute('id');
+    reportCta.closest('.actions').before(preco, taxa);
   }
   const cta = document.querySelector('#hero-cta');
   cta.href = '#plano';
@@ -74,9 +76,7 @@ addEventListener('resize', updateSticky);
 updateSticky();
 
 
-// Preencha com o prazo comercial confirmado, em ISO 8601 com o fuso de Brasília.
-const prazoOferta = '';
-const fimOferta = Date.parse(prazoOferta);
+const fimOferta = Date.parse(ofertaPilates.encerramento);
 if (Number.isFinite(fimOferta)) {
   const dataOferta = new Intl.DateTimeFormat('pt-BR', {
     dateStyle: 'long', timeStyle: 'short', timeZone: 'America/Sao_Paulo'
